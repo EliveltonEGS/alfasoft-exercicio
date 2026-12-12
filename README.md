@@ -1,34 +1,34 @@
-Clone project
+Clone do projeto
 ```
 git clone git@github.com:EliveltonEGS/alfasoft-exercicio.git
 ```
 
-Access projeto 
+Acessar projeto pelo terminal
 ```
 cd alfasoft-exercicio
 ```
 
-Open Vscode
+Abrir projeto no editor vscode
 ```
 code .
 ```
 
-Copy .env.example
+Criar cópioa do .env.example
 ```
 cp .env.example .env
 ```
 
-Run docker
+Subir os containers docker
 ```
 docker compose up -d --build
 ```
 
-List all Containers
+Lista todos os cantainers UP
 ```
 docker ps -a
 ```
 
-Permissions
+Permissões
 ```
 sudo chown -R $(id -u):$(id -g) .
 ```
@@ -36,21 +36,21 @@ sudo chown -R $(id -u):$(id -g) .
 docker compose exec app chown -R www-data:www-data storage bootstrap/cache
 ```
 
-Access in container projeto_app
+Acessar o container php
 ```
 docker exec -it alfasoft-exercicio_app bash
 ```
 
-Run composer install
+Executar composer install
 ```
 composer install
 ```
-Run migrations
+Executar migrations
 ```
 php artisan migrate
 ```
 
-Database connection in sgbd or phpmyamdin localhost
+Configuração de conexão de mysql no ambiente local
 ```
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -59,12 +59,24 @@ DB_USERNAME=laravel
 DB_PASSWORD=laravel
 ```
 
-Access in navigator
+Necessário ter o node instalado devido ao laravel breeze
+```
+npm install
+```
+Para ambiente de desenvolvimento
+```
+npm run dev
+```
+
+Para ambiente de produção
+```
+npm run build
+```
+
+Acessar no navegador
 ```
 http://localhost:8000/
 ```
-
-
 
 
 
