@@ -358,4 +358,32 @@ class ContactTest extends TestCase
             ]
         );
     }
+
+    #-----------------------------------------
+    # TEST DELETE CONTACT / SOFT DELETES
+    #-----------------------------------------    
+
+    /**
+     * Method test_delete_contact
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_email_must_be_unique_in_update_contact
+     *
+     * @return void
+     */
+    public function test_delete_contact(): void
+    {
+        // Arrange
+        $this->auth();
+        $contact = Contact::factory()->create();
+
+        // Action
+        $response = $this->delete(route('contacts.destroy', $contact->id));
+
+        $response->assertRedirect(route('contacts.index'));
+
+        // Assert
+        $this->assertSoftDeleted('contacts', [
+            'id' => $contact->id
+        ]);
+    }
 }
