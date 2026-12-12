@@ -17,9 +17,8 @@ class ContactResource extends JsonResource
         return [
             'id'        => $this->id,
             'name'      => $this->name,
-            'email'     => $this->email,
             'contact'   => $this->contact,
-
+            'email'     => $this->email,
         ];
     }
 }

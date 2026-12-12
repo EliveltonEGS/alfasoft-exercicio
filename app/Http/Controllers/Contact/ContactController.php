@@ -5,15 +5,24 @@ namespace App\Http\Controllers\Contact;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Contact\ContactStoreRequest;
 use App\Http\Requests\Contact\ContactUpdateRequest;
+use App\Http\Resources\Contact\ContactResource;
+use App\Models\Contact;
+use Illuminate\View\View;
 
 class ContactController extends Controller
 {
     /**
+     * Method index
+     * 
      * Display a listing of the resource.
+     *
+     * @return View
      */
-    public function index()
+    public function index(): View
     {
-        //
+        $contacts = ContactResource::collection(Contact::query()->get());
+
+        return view('contacts.index', ['contacts' => $contacts]);
     }
 
     /**
