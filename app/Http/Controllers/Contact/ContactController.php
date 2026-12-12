@@ -55,11 +55,17 @@ class ContactController extends Controller
     }
 
     /**
+     * Method show
+     * 
      * Display the specified resource.
+     *
+     * @param Contact $contact
+     *
+     * @return View
      */
-    public function show(string $id)
+    public function show(Contact $contact): View
     {
-        //
+        return view('contacts.show', ['contact' => $contact]);
     }
 
     /**
