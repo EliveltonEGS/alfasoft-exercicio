@@ -9,6 +9,11 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
                 <div class="mt-2">
+                    <x-input-label for="id" :value="__('Id')" />
+                    <x-text-input disabled id="id" name="id" type="text" class="mt-1 block w-full" :value="old('id', $contact->id)" autofocus autocomplete="off" />
+                </div>
+
+                <div class="mt-2">
                     <x-input-label for="name" :value="__('Name')" />
                     <x-text-input disabled id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $contact->name)" autofocus autocomplete="off" />
                 </div>

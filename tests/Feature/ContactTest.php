@@ -224,6 +224,29 @@ class ContactTest extends TestCase
         );
     }
 
+    /**
+     * Method test_email_must_be_valid_in_create_new_contact
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_email_must_be_valid_in_create_new_contact
+     *
+     * @return void
+     */
+    public function test_email_must_be_valid_in_create_new_contact(): void
+    {
+        // Assert
+        $this->auth();
+
+        // Action
+        $response = $this->post(route('contacts.store'), [
+            'name'      => 'Contact Test',
+            'contact'   => '123456789',
+            'email'     => 'invalid-email',
+        ]);
+
+        // Assert
+        $response->assertSessionHasErrors(['email']);
+    }
+
     #----------------------------
     # TEST UPDATE CONTACT
     #----------------------------
@@ -357,6 +380,30 @@ class ContactTest extends TestCase
                 'email'     => $contact->email,
             ]
         );
+    }
+
+    /**
+     * Method test_email_must_be_valid_in_update_contact
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_email_must_be_valid_in_update_contact
+     *
+     * @return void
+     */
+    public function test_email_must_be_valid_in_update_contact(): void
+    {
+        // Arrange
+        $contact = Contact::factory()->create();
+        $this->auth();
+
+        // Action
+        $response = $this->patch(route('contacts.update', $contact->id), [
+            'name'      => 'Contact Test',
+            'contact'   => '123456789',
+            'email'     => 'invalid-email',
+        ]);
+
+        // Assert
+        $response->assertSessionHasErrors(['email']);
     }
 
     #-----------------------------------------
