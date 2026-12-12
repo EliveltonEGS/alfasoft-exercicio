@@ -12,11 +12,16 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->create([
-            'name'              => 'Admin',
-            'email'             => 'admin@admin.com',
-            'password'          => bcrypt('123456'),
-            'email_verified_at' => now(),
-        ]);
+        User::query()->firstOrCreate(
+            [
+                'email'             => 'admin@admin.com'
+            ],
+            [
+                'name'              => 'Admin',
+
+                'password'          => bcrypt('123456'),
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }
