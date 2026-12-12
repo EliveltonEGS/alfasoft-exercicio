@@ -29,17 +29,15 @@
                 </div>
 
                 <div class="mt-2 flex items-center gap-4">
-                    <form method="GET" action="{{ route('contacts.index') }}">
-                        <x-primary-button>
-                            {{ __('Back') }}
-                        </x-primary-button>
-                    </form>
+                    <a href="{{ route('contacts.index') }}"
+                       class="inline-flex items-center px-4 py-2 bg-gray-800 border rounded-md font-semibold text-xs text-white uppercase">
+                        {{ __('Back') }}
+                    </a>
 
-                    <form method="GET" action="{{ route('contacts.edit', $contact) }}">
-                        <x-primary-button>
-                            {{ __('Edit') }}
-                        </x-primary-button>
-                    </form>
+                    <a href="{{ route('contacts.edit', $contact) }}"
+                       class="inline-flex items-center px-4 py-2 bg-gray-800 border rounded-md font-semibold text-xs text-white uppercase">
+                        {{ __('Edit') }}
+                    </a>
 
                     <form 
                         method="POST"
