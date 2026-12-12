@@ -83,20 +83,35 @@ class ContactController extends Controller
     }
 
     /**
+     * Method update
+     *
+     * @param ContactUpdateRequest $request
+     * @param Contact $contact
+     * 
      * Update the specified resource in storage.
+     *
+     * @return RedirectResponse
      */
     public function update(ContactUpdateRequest $request, Contact $contact): RedirectResponse
     {
         $contact->update($request->validated());
 
-        return redirect()->route('contacts.index')->with('success', 'Contact Update successfully.');
+        return redirect()->route('contacts.index')->with('success', 'Contact update successfully.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Method destroy
+     *
+     * @param Contact $contact
+     *
+     * Remove the specified resource from storage
+     * 
+     * @return RedirectResponse
      */
-    public function destroy(string $id)
+    public function destroy(Contact $contact): RedirectResponse
     {
-        //
+        $contact->delete();
+
+        return redirect()->route('contacts.index')->with('success', 'Contact deleted successfully.');
     }
 }

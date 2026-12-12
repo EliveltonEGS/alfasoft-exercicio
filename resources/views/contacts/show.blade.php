@@ -35,6 +35,19 @@
                             {{ __('Edit') }}
                         </x-primary-button>
                     </form>
+
+                    <form 
+                        method="POST"
+                        action="{{ route('contacts.destroy', $contact) }}"
+                        onsubmit="return confirm('Delete this contact?')">
+                        @csrf
+                        @method('DELETE')
+
+                        <x-danger-button type="submit">
+                            Delete
+                        </x-danger-button>
+                        
+                    </form>
                 </div>
             </div>
         </div>

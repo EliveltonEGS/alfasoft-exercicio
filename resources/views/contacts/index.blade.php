@@ -39,7 +39,7 @@
                         <thead class="bg-gray-100 uppercase">
                             <tr>
                                 <th class="px-6 py-3">#</th>
-                                <th class="px-6 py-3">Nmae</th>
+                                <th class="px-6 py-3">Name</th>
                                 <th class="px-6 py-3">Contact</th>
                                 <th class="px-6 py-3">Email</th>
                                 <th class="px-6 py-3">Action</th>
@@ -90,7 +90,7 @@
                                             <form 
                                                 method="POST"
                                                 action="{{ route('contacts.destroy', $contact) }}"
-                                                onsubmit="return confirm('Deseja excluir este contato?')">
+                                                onsubmit="return confirm('Delete this contact?')">
                                                 @csrf
                                                 @method('DELETE')
 
