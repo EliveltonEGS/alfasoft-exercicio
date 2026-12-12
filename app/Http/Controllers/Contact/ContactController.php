@@ -7,6 +7,7 @@ use App\Http\Requests\Contact\ContactStoreRequest;
 use App\Http\Requests\Contact\ContactUpdateRequest;
 use App\Http\Resources\Contact\ContactResource;
 use App\Models\Contact;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class ContactController extends Controller
@@ -26,19 +27,31 @@ class ContactController extends Controller
     }
 
     /**
+     * Method create
+     * 
      * Show the form for creating a new resource.
+     *
+     * @return View
      */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('contacts.create');
     }
 
     /**
+     * Method store
+     * 
      * Store a newly created resource in storage.
+     *
+     * @param ContactStoreRequest $request
+     *
+     * @return RedirectResponse
      */
-    public function store(ContactStoreRequest $request)
+    public function store(ContactStoreRequest $request): RedirectResponse
     {
-        //
+        Contact::query()->create($request->validated());
+
+        return redirect()->route('contacts.index')->with('success', 'Contact created successfully.');
     }
 
     /**

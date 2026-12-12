@@ -22,7 +22,7 @@
                             px-4 py-2 rounded-md shadow-sm
                             transition duration-150 ease-in-out">
 
-                        {{ __('Add') }}
+                        {{ __('New Contact') }}
                     </a>
                     @endauth
                 </div>
@@ -69,7 +69,7 @@
 
                                     <td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
-
+                                            @auth
                                             <a href="{{ route('contacts.show', $contact) }}"
                                                class="inline-flex items-center gap-2
                                                     bg-indigo-600 hover:bg-indigo-700 font-semibold text-sm
@@ -103,6 +103,7 @@
                                                     Delete
                                                 </button>
                                             </form>
+                                            @endauth
 
                                         </div>
                                     </td>
