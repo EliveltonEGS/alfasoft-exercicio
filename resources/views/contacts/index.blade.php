@@ -28,7 +28,7 @@
                 </div>
 
                 @if (session('success'))
-                    <div class="mb-4 p-4 rounded-md bg-green-100 text-green-800">
+                    <div class="mb-4 p-4 rounded-md bg-green-600 text-green-600">
                         {{ session('success') }}
                     </div>
                 @endif
