@@ -101,7 +101,7 @@ class ContactController extends Controller
     {
         $this->service->update($request->validated(), $contact);
 
-        return redirect()->route('contacts.index')->with('success', 'Contact update successfully.');
+        return redirect()->route('contacts.index')->with('success', 'Contact updated successfully.');
     }
 
     /**
@@ -115,7 +115,7 @@ class ContactController extends Controller
      */
     public function destroy(Contact $contact): RedirectResponse
     {
-        $contact->delete();
+        $this->service->destroy($contact);
 
         return redirect()->route('contacts.index')->with('success', 'Contact deleted successfully.');
     }
