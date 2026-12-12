@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Contact;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -23,7 +24,7 @@ class ContactTest extends TestCase
     }
 
     #----------------------------
-    # TESTE CREATE NEW CONTACT
+    # TEST CREATE NEW CONTACT
     #----------------------------
 
     /**
@@ -121,12 +122,240 @@ class ContactTest extends TestCase
 
         // Action
         $response = $this->post(route('contacts.store'), [
-            'name'      => str_repeat('a', 25),
+            'name'      => str_repeat('a', 256),
             'contact'   => '123456789',
             'email'     => 'contacttest@gmail.com'
         ]);
 
         // Assert
         $response->assertSessionHasErrors(['name']);
+    }
+
+    /**
+     * Method test_contact_must_have_9_digits_in_new_contact
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_contact_must_have_9_digits_in_new_contact
+     *
+     * @return void
+     */
+    public function test_contact_must_have_9_digits_in_new_contact(): void
+    {
+        // Arrange
+        $this->auth();
+
+        // Action
+        $response = $this->post(route('contacts.store'), [
+            'name'      => 'Contact Test',
+            'contact'   => '12345678',
+            'email'     => 'contacttest@gmail.com'
+        ]);
+
+        // Assert
+        $response->assertSessionHasErrors(['contact']);
+    }
+
+    /**
+     * Method test_contact_must_be_unique_in_create_new_contact
+     *
+     * php artisan test tests/Feature/ContactTest.php --filter=test_contact_must_be_unique_in_create_new_contact
+     * 
+     * @return void
+     */
+    public function test_contact_must_be_unique_in_create_new_contact(): void
+    {
+        // Arrange
+        $this->auth();
+        $contact = Contact::factory()->create();
+        $anotherContact = Contact::factory()->create([
+            'contact' => '123456789'
+        ]);
+
+        // Action
+        $response = $this->post(route('contacts.store',), [
+            'name'      => 'Contact Test',
+            'contact'   => $anotherContact->contact,
+            'email'     => $contact->email
+        ]);
+
+        $response->assertSessionHasErrors(['contact']);
+
+        // Assert
+        $this->assertDatabaseHas(
+            'contacts',
+            [
+                'id'        => $contact->id,
+                'contact'   => $contact->contact,
+            ]
+        );
+    }
+
+    /**
+     * Method test_email_must_be_unique_in_create_new_contact
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_email_must_be_unique_in_create_new_contact
+     *
+     * @return void
+     */
+    public function test_email_must_be_unique_in_create_new_contact(): void
+    {
+        // Arrange
+        $this->auth();
+        $contact = Contact::factory()->create();
+        $anotherEmail = Contact::factory()->create([
+            'email' => 'fake@gmail.com'
+        ]);
+
+        // Action
+        $response = $this->post(route('contacts.store'), [
+            'name'      => 'Contact Test',
+            'contact'   => $contact->contact,
+            'email'     => $anotherEmail->email
+        ]);
+
+        $response->assertSessionHasErrors(['email']);
+
+        // Assert
+        $this->assertDatabaseHas(
+            'contacts',
+            [
+                'id'        => $contact->id,
+                'email'     => $contact->email,
+            ]
+        );
+    }
+
+    #----------------------------
+    # TEST UPDATE CONTACT
+    #----------------------------
+
+    /**
+     * Method test_it_should_be_update_contact
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_it_should_be_update_contact
+     *
+     * @return void
+     */
+    public function test_it_should_be_update_contact(): void
+    {
+        // Arrange
+        $contact = Contact::factory()->create();
+        $this->auth();
+
+        // Action
+        $response = $this->patch(
+            route('contacts.update', $contact->id),
+            [
+                'name'      => 'Contact Test',
+                'contact'   => '123456789',
+                'email'     => 'contacttest@gmail.com'
+            ]
+        );
+
+        $response->assertRedirect(route('contacts.index'));
+
+        // Assert
+        $this->assertDatabaseHas(
+            'contacts',
+            [
+                'id'        => $contact->id,
+                'name'      => 'Contact Test',
+                'contact'   => '123456789',
+                'email'     => 'contacttest@gmail.com'
+            ]
+        );
+    }
+
+    /**
+     * Method test_contact_must_have_9_digits
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_contact_must_have_9_digits_in_update_contact
+     *
+     * @return void
+     */
+    public function test_contact_must_have_9_digits_in_update_contact(): void
+    {
+        // Arrange
+        $contact = Contact::factory()->create();
+        $this->auth();
+
+        // Action
+        $response = $this->patch(route('contacts.update', $contact->id), [
+            'name'      => 'Contact Test',
+            'contact'   => '12345678',
+            'email'     => 'contacttest@gmail.com'
+        ]);
+
+        // Assert
+        $response->assertSessionHasErrors(['contact']);
+    }
+
+    /**
+     * Method test_contact_must_be_unique
+     *
+     * php artisan test tests/Feature/ContactTest.php --filter=test_contact_must_be_unique
+     * 
+     * @return void
+     */
+    public function test_contact_must_be_unique(): void
+    {
+        // Arrange
+        $this->auth();
+        $contact = Contact::factory()->create();
+        $anotherContact = Contact::factory()->create([
+            'contact' => '123456789'
+        ]);
+
+        // Action
+        $response = $this->patch(route('contacts.update', $contact->id), [
+            'name'      => 'Contact Test',
+            'contact'   => $anotherContact->contact,
+            'email'     => $contact->email
+        ]);
+
+        $response->assertSessionHasErrors(['contact']);
+
+        // Assert
+        $this->assertDatabaseHas(
+            'contacts',
+            [
+                'id'        => $contact->id,
+                'contact'   => $contact->contact,
+            ]
+        );
+    }
+
+    /**
+     * Method test_email_must_be_unique_in_update_contact
+     * 
+     * php artisan test tests/Feature/ContactTest.php --filter=test_email_must_be_unique_in_update_contact
+     *
+     * @return void
+     */
+    public function test_email_must_be_unique_in_update_contact(): void
+    {
+        // Arrange
+        $this->auth();
+        $contact = Contact::factory()->create();
+        $anotherEmail = Contact::factory()->create([
+            'email' => 'fake@gmail.com'
+        ]);
+
+        // Action
+        $response = $this->patch(route('contacts.update', $contact->id), [
+            'name'      => 'Contact Test',
+            'contact'   => $contact->contact,
+            'email'     => $anotherEmail->email
+        ]);
+
+        $response->assertSessionHasErrors(['email']);
+
+        // Assert
+        $this->assertDatabaseHas(
+            'contacts',
+            [
+                'id'        => $contact->id,
+                'email'     => $contact->email,
+            ]
+        );
     }
 }
