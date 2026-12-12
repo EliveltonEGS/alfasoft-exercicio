@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Contact\ContactController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,4 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::get('contacts', [ContactController::class, 'index'])->name('contacts.index');
+Route::resource('contacts', ContactController::class)->except(['index'])->middleware('auth');
+
+require __DIR__ . '/auth.php';
