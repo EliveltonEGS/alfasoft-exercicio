@@ -3,10 +3,15 @@
 namespace App\Service;
 
 use App\Models\Contact;
+use App\Repository\Contact\ContactRepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 
 class ContactService
 {
+    public function __construct(
+        private readonly ContactRepositoryInterface $repository
+    ) {}
+
     /**
      * Method getAll
      *
@@ -14,7 +19,7 @@ class ContactService
      */
     public function getAll(): Collection
     {
-        return Contact::query()->orderBy('name')->get();
+        return $this->repository->getAll('name');
     }
 
     /**
@@ -26,7 +31,7 @@ class ContactService
      */
     public function create(array $data): Contact
     {
-        return Contact::query()->create($data);
+        return $this->repository->create($data);
     }
 
     /**
@@ -39,9 +44,7 @@ class ContactService
      */
     public function update(array $data, Contact $contact): Contact
     {
-        $contact->update($data);
-
-        return $contact;
+        return $this->repository->update($data, $contact);
     }
 
     /**
@@ -53,6 +56,6 @@ class ContactService
      */
     public function destroy(Contact $contact): bool
     {
-        return $contact->delete();
+        return $this->repository->destroy($contact);
     }
 }
