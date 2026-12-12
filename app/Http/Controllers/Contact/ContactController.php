@@ -69,19 +69,27 @@ class ContactController extends Controller
     }
 
     /**
+     * Method edit
+     * 
      * Show the form for editing the specified resource.
+     *
+     * @param Contact $contact
+     *
+     * @return View
      */
-    public function edit(string $id)
+    public function edit(Contact $contact): View
     {
-        //
+        return view('contacts.edit', ['contact' => $contact]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(ContactUpdateRequest $request, string $id)
+    public function update(ContactUpdateRequest $request, Contact $contact): RedirectResponse
     {
-        //
+        $contact->update($request->validated());
+
+        return redirect()->route('contacts.index')->with('success', 'Contact Update successfully.');
     }
 
     /**

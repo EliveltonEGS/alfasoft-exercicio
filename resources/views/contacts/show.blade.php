@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl">
-            {{ __('New Contact') }}
+            {{ __('Detail Contact') }}
         </h2>
     </x-slot>
 
@@ -27,6 +27,12 @@
                     <form method="GET" action="{{ route('contacts.index') }}">
                         <x-primary-button>
                             {{ __('Back') }}
+                        </x-primary-button>
+                    </form>
+
+                    <form method="GET" action="{{ route('contacts.edit', $contact) }}">
+                        <x-primary-button>
+                            {{ __('Edit') }}
                         </x-primary-button>
                     </form>
                 </div>
