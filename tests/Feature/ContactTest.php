@@ -289,8 +289,92 @@ class ContactTest extends TestCase
     }
 
     /**
+     * Method test_name_is_required_in_update_contact
+     *
+     * php artisan test tests/Feature/ContactTest.php --filter=test_name_is_required_in_update_contact
+     *
+     * @return void
+     */
+    public function test_name_is_required_in_update_contact(): void
+    {
+        // Arrange
+        $contact = Contact::factory()->create();
+        $this->auth();
+
+        // Action
+        $response = $this->patch(route('contacts.update', $contact->id), [
+            'name'      => '',
+            'contact'   => '123456789',
+            'email'     => 'contacttest@gmail.com'
+        ]);
+
+        // Assert
+        $response->assertSessionHasErrors(['name']);
+        $this->assertDatabaseHas('contacts', [
+            'id'        => $contact->id,
+            'name'      => $contact->name,
+        ]);
+    }
+
+    /**
+     * Method test_minimum_length_name_in_update_contact
+     *
+     * php artisan test tests/Feature/ContactTest.php --filter=test_minimum_length_name_in_update_contact
+     *
+     * @return void
+     */
+    public function test_minimum_length_name_in_update_contact(): void
+    {
+        // Arrange
+        $contact = Contact::factory()->create();
+        $this->auth();
+
+        // Action
+        $response = $this->patch(route('contacts.update', $contact->id), [
+            'name'      => str_repeat('a', 5),
+            'contact'   => '123456789',
+            'email'     => 'contacttest@gmail.com'
+        ]);
+
+        // Assert
+        $response->assertSessionHasErrors(['name']);
+        $this->assertDatabaseHas('contacts', [
+            'id'        => $contact->id,
+            'name'      => $contact->name,
+        ]);
+    }
+
+    /**
+     * Method test_maximum_length_name_in_update_contact
+     *
+     * php artisan test tests/Feature/ContactTest.php --filter=test_maximum_length_name_in_update_contact
+     *
+     * @return void
+     */
+    public function test_maximum_length_name_in_update_contact(): void
+    {
+        // Arrange
+        $contact = Contact::factory()->create();
+        $this->auth();
+
+        // Action
+        $response = $this->patch(route('contacts.update', $contact->id), [
+            'name'      => str_repeat('a', 256),
+            'contact'   => '123456789',
+            'email'     => 'contacttest@gmail.com'
+        ]);
+
+        // Assert
+        $response->assertSessionHasErrors(['name']);
+        $this->assertDatabaseHas('contacts', [
+            'id'        => $contact->id,
+            'name'      => $contact->name,
+        ]);
+    }
+
+    /**
      * Method test_contact_must_have_9_digits
-     * 
+     *
      * php artisan test tests/Feature/ContactTest.php --filter=test_contact_must_have_9_digits_in_update_contact
      *
      * @return void
