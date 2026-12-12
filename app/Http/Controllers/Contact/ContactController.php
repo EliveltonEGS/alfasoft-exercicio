@@ -7,11 +7,16 @@ use App\Http\Requests\Contact\ContactStoreRequest;
 use App\Http\Requests\Contact\ContactUpdateRequest;
 use App\Http\Resources\Contact\ContactResource;
 use App\Models\Contact;
+use App\Service\ContactService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class ContactController extends Controller
 {
+    public function __construct(
+        private readonly ContactService $service
+    ) {}
+
     /**
      * Method index
      * 
@@ -21,7 +26,7 @@ class ContactController extends Controller
      */
     public function index(): View
     {
-        $contacts = ContactResource::collection(Contact::query()->get());
+        $contacts = ContactResource::collection($this->service->getAll());
 
         return view('contacts.index', ['contacts' => $contacts]);
     }
@@ -49,7 +54,7 @@ class ContactController extends Controller
      */
     public function store(ContactStoreRequest $request): RedirectResponse
     {
-        Contact::query()->create($request->validated());
+        $this->service->create($request->validated());
 
         return redirect()->route('contacts.index')->with('success', 'Contact created successfully.');
     }
@@ -94,7 +99,7 @@ class ContactController extends Controller
      */
     public function update(ContactUpdateRequest $request, Contact $contact): RedirectResponse
     {
-        $contact->update($request->validated());
+        $this->service->update($request->validated(), $contact);
 
         return redirect()->route('contacts.index')->with('success', 'Contact update successfully.');
     }
